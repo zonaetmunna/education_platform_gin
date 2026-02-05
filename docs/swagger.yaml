@@ -1,0 +1,5900 @@
+basePath: /api/v1
+definitions:
+  admin.AdminResponse:
+    properties:
+      created_at:
+        type: string
+      department:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      last_name:
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      position:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  admin.CreateAdminRequest:
+    properties:
+      department:
+        example: IT
+        type: string
+      email:
+        example: admin@example.com
+        type: string
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+      password:
+        example: password123
+        minLength: 8
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      position:
+        example: System Admin
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    type: object
+  admin.CreateSuperAdminRequest:
+    properties:
+      access_level:
+        example: 10
+        type: integer
+      can_manage_roles:
+        type: boolean
+      email:
+        example: super@example.com
+        type: string
+      first_name:
+        example: Super
+        minLength: 2
+        type: string
+      last_name:
+        example: Admin
+        minLength: 2
+        type: string
+      password:
+        example: password123
+        minLength: 8
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    type: object
+  admin.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  admin.PaginatedAdminsResponse:
+    properties:
+      admins:
+        items:
+          $ref: '#/definitions/admin.AdminResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  admin.SuperAdminResponse:
+    properties:
+      access_level:
+        type: integer
+      can_manage_roles:
+        type: boolean
+      created_at:
+        type: string
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      last_name:
+        type: string
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  admin.UpdateAdminRequest:
+    properties:
+      department:
+        example: IT
+        type: string
+      permissions:
+        items:
+          type: string
+        type: array
+      position:
+        example: System Admin
+        type: string
+    type: object
+  admin.UpdateSuperAdminRequest:
+    properties:
+      access_level:
+        example: 10
+        type: integer
+      can_manage_roles:
+        type: boolean
+    type: object
+  assignment.AssignmentResponse:
+    properties:
+      allow_late_submit:
+        type: boolean
+      attachments:
+        items:
+          $ref: '#/definitions/assignment.FileInfo'
+        type: array
+      course_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      id:
+        type: string
+      instructions:
+        type: string
+      is_published:
+        type: boolean
+      late_penalty_percent:
+        type: integer
+      lesson_id:
+        type: string
+      max_attempts:
+        type: integer
+      max_score:
+        type: integer
+      passing_score:
+        type: integer
+      position:
+        type: integer
+      section_id:
+        type: string
+      time_limit_minutes:
+        type: integer
+      title:
+        type: string
+      type:
+        $ref: '#/definitions/assignment.AssignmentType'
+      updated_at:
+        type: string
+    type: object
+  assignment.AssignmentType:
+    enum:
+    - file_upload
+    - text
+    - code
+    - project
+    type: string
+    x-enum-varnames:
+    - TypeFileUpload
+    - TypeText
+    - TypeCode
+    - TypeProject
+  assignment.CreateAssignmentRequest:
+    properties:
+      allow_late_submit:
+        type: boolean
+      attachments:
+        items:
+          $ref: '#/definitions/assignment.FileInfo'
+        type: array
+      course_id:
+        type: string
+      description:
+        type: string
+      due_date:
+        type: string
+      instructions:
+        type: string
+      late_penalty_percent:
+        maximum: 100
+        minimum: 0
+        type: integer
+      lesson_id:
+        type: string
+      max_attempts:
+        minimum: 1
+        type: integer
+      max_score:
+        minimum: 1
+        type: integer
+      passing_score:
+        minimum: 0
+        type: integer
+      section_id:
+        type: string
+      time_limit_minutes:
+        minimum: 0
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 2
+        type: string
+      type:
+        enum:
+        - file_upload
+        - text
+        - code
+        - project
+        type: string
+    required:
+    - course_id
+    - title
+    type: object
+  assignment.FileInfo:
+    properties:
+      name:
+        type: string
+      size:
+        type: integer
+      type:
+        type: string
+      url:
+        type: string
+    required:
+    - name
+    - url
+    type: object
+  assignment.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  assignment.PaginatedAssignmentsResponse:
+    properties:
+      assignments:
+        items:
+          $ref: '#/definitions/assignment.AssignmentResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  assignment.PaginatedSubmissionsResponse:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      submissions:
+        items:
+          $ref: '#/definitions/assignment.SubmissionResponse'
+        type: array
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  assignment.SubmissionResponse:
+    properties:
+      assignment_id:
+        type: string
+      attempt_number:
+        type: integer
+      content:
+        type: string
+      feedback:
+        type: string
+      file_url:
+        type: string
+      files:
+        items:
+          $ref: '#/definitions/assignment.FileInfo'
+        type: array
+      graded_at:
+        type: string
+      graded_by:
+        type: string
+      id:
+        type: string
+      is_late:
+        type: boolean
+      learner_id:
+        type: string
+      score:
+        type: integer
+      status:
+        type: string
+      submitted_at:
+        type: string
+    type: object
+  assignment.SubmitAssignmentRequest:
+    properties:
+      content:
+        type: string
+      file_url:
+        type: string
+      files:
+        items:
+          $ref: '#/definitions/assignment.FileInfo'
+        type: array
+    type: object
+  assignment.UpdateAssignmentRequest:
+    properties:
+      allow_late_submit:
+        type: boolean
+      attachments:
+        items:
+          $ref: '#/definitions/assignment.FileInfo'
+        type: array
+      description:
+        type: string
+      due_date:
+        type: string
+      instructions:
+        type: string
+      is_published:
+        type: boolean
+      late_penalty_percent:
+        maximum: 100
+        minimum: 0
+        type: integer
+      max_attempts:
+        minimum: 1
+        type: integer
+      max_score:
+        minimum: 1
+        type: integer
+      passing_score:
+        minimum: 0
+        type: integer
+      time_limit_minutes:
+        minimum: 0
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 2
+        type: string
+      type:
+        enum:
+        - file_upload
+        - text
+        - code
+        - project
+        type: string
+    type: object
+  course.CourseLevel:
+    enum:
+    - beginner
+    - intermediate
+    - advanced
+    type: string
+    x-enum-varnames:
+    - LevelBeginner
+    - LevelIntermediate
+    - LevelAdvanced
+  course.CourseListResponse:
+    properties:
+      category:
+        type: string
+      currency:
+        type: string
+      discount_price:
+        type: number
+      duration_minutes:
+        type: integer
+      id:
+        type: string
+      instructor_id:
+        type: string
+      instructor_name:
+        type: string
+      is_featured:
+        type: boolean
+      level:
+        $ref: '#/definitions/course.CourseLevel'
+      price:
+        type: number
+      rating:
+        type: number
+      short_description:
+        type: string
+      slug:
+        type: string
+      thumbnail:
+        type: string
+      title:
+        type: string
+      total_enrolled:
+        type: integer
+      total_lessons:
+        type: integer
+      total_reviews:
+        type: integer
+    type: object
+  course.CourseResponse:
+    properties:
+      category:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      discount_price:
+        type: number
+      duration_minutes:
+        type: integer
+      id:
+        type: string
+      instructor_id:
+        type: string
+      instructor_name:
+        type: string
+      is_featured:
+        type: boolean
+      language:
+        type: string
+      level:
+        $ref: '#/definitions/course.CourseLevel'
+      preview_video:
+        type: string
+      price:
+        type: number
+      published_at:
+        type: string
+      rating:
+        type: number
+      requirements:
+        items:
+          type: string
+        type: array
+      short_description:
+        type: string
+      slug:
+        type: string
+      status:
+        $ref: '#/definitions/course.CourseStatus'
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail:
+        type: string
+      title:
+        type: string
+      total_enrolled:
+        type: integer
+      total_lessons:
+        type: integer
+      total_reviews:
+        type: integer
+      total_sections:
+        type: integer
+      updated_at:
+        type: string
+      what_you_learn:
+        items:
+          type: string
+        type: array
+    type: object
+  course.CourseStatus:
+    enum:
+    - draft
+    - published
+    - archived
+    type: string
+    x-enum-varnames:
+    - StatusDraft
+    - StatusPublished
+    - StatusArchived
+  course.CreateCourseRequest:
+    properties:
+      category:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      discount_price:
+        minimum: 0
+        type: number
+      language:
+        type: string
+      level:
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        type: string
+      preview_video:
+        type: string
+      price:
+        minimum: 0
+        type: number
+      requirements:
+        items:
+          type: string
+        type: array
+      short_description:
+        maxLength: 500
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail:
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+      what_you_learn:
+        items:
+          type: string
+        type: array
+    required:
+    - title
+    type: object
+  course.EnrollmentResponse:
+    properties:
+      completed_at:
+        type: string
+      course_id:
+        type: string
+      course_title:
+        type: string
+      enrolled_at:
+        type: string
+      id:
+        type: string
+      is_completed:
+        type: boolean
+      last_access_at:
+        type: string
+      learner_id:
+        type: string
+      progress:
+        type: number
+    type: object
+  course.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  course.PaginatedCoursesResponse:
+    properties:
+      courses:
+        items:
+          $ref: '#/definitions/course.CourseListResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  course.PaginatedEnrollmentsResponse:
+    properties:
+      enrollments:
+        items:
+          $ref: '#/definitions/course.EnrollmentResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  course.PublishCourseRequest:
+    properties:
+      status:
+        enum:
+        - draft
+        - published
+        - archived
+        type: string
+    required:
+    - status
+    type: object
+  course.UpdateCourseRequest:
+    properties:
+      category:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      discount_price:
+        minimum: 0
+        type: number
+      language:
+        type: string
+      level:
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        type: string
+      preview_video:
+        type: string
+      price:
+        minimum: 0
+        type: number
+      requirements:
+        items:
+          type: string
+        type: array
+      short_description:
+        maxLength: 500
+        type: string
+      tags:
+        items:
+          type: string
+        type: array
+      thumbnail:
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+      what_you_learn:
+        items:
+          type: string
+        type: array
+    type: object
+  course.UpdateProgressRequest:
+    properties:
+      is_completed:
+        type: boolean
+      progress:
+        maximum: 100
+        minimum: 0
+        type: number
+    required:
+    - progress
+    type: object
+  curriculum.AddCurriculumItemRequest:
+    properties:
+      course_id:
+        type: string
+      is_mandatory:
+        type: boolean
+      item_id:
+        type: string
+      item_type:
+        $ref: '#/definitions/curriculum.CurriculumItemType'
+      parent_id:
+        type: string
+      position:
+        type: integer
+    required:
+    - course_id
+    - item_id
+    - item_type
+    type: object
+  curriculum.CurriculumItemDetail:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/curriculum.CurriculumItemDetail'
+        type: array
+      curriculum_item:
+        $ref: '#/definitions/curriculum.CurriculumItemResponse'
+    type: object
+  curriculum.CurriculumItemResponse:
+    properties:
+      course_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_mandatory:
+        type: boolean
+      item_details:
+        description: The actual section/lesson/assignment/quiz data
+      item_id:
+        type: string
+      item_type:
+        $ref: '#/definitions/curriculum.CurriculumItemType'
+      parent_id:
+        type: string
+      position:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  curriculum.CurriculumItemType:
+    enum:
+    - section
+    - lesson
+    - assignment
+    - quiz
+    type: string
+    x-enum-varnames:
+    - ItemTypeSection
+    - ItemTypeLesson
+    - ItemTypeAssignment
+    - ItemTypeQuiz
+  curriculum.FullCurriculumResponse:
+    properties:
+      course_id:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/curriculum.CurriculumItemDetail'
+        type: array
+      total_assignments:
+        type: integer
+      total_items:
+        type: integer
+      total_lessons:
+        type: integer
+      total_quizzes:
+        type: integer
+      total_sections:
+        type: integer
+    type: object
+  curriculum.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  curriculum.ReorderCurriculumItemsRequest:
+    properties:
+      items:
+        items:
+          properties:
+            id:
+              type: string
+            position:
+              type: integer
+          required:
+          - id
+          - position
+          type: object
+        minItems: 1
+        type: array
+    required:
+    - items
+    type: object
+  curriculum.UpdateCurriculumItemRequest:
+    properties:
+      is_mandatory:
+        type: boolean
+      position:
+        type: integer
+    type: object
+  evaluation.CreatePeerReviewRequest:
+    properties:
+      comment:
+        type: string
+      is_anonymous:
+        type: boolean
+      rating:
+        maximum: 5
+        minimum: 1
+        type: integer
+      submission_id:
+        type: string
+    required:
+    - rating
+    - submission_id
+    type: object
+  evaluation.CreateRubricCriteriaRequest:
+    properties:
+      assignment_id:
+        type: string
+      description:
+        type: string
+      max_score:
+        minimum: 1
+        type: integer
+      position:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+      weight:
+        type: number
+    required:
+    - assignment_id
+    - max_score
+    - title
+    type: object
+  evaluation.CreateSubmissionEvaluationRequest:
+    properties:
+      comment:
+        type: string
+      criteria_id:
+        type: string
+      score:
+        minimum: 0
+        type: integer
+      submission_id:
+        type: string
+    required:
+    - criteria_id
+    - score
+    - submission_id
+    type: object
+  evaluation.DetailedEvaluationResponse:
+    properties:
+      criteria:
+        $ref: '#/definitions/evaluation.RubricCriteriaResponse'
+      evaluation:
+        $ref: '#/definitions/evaluation.SubmissionEvaluationResponse'
+      max_possible:
+        type: integer
+      percentage:
+        type: number
+    type: object
+  evaluation.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  evaluation.PeerReviewResponse:
+    properties:
+      comment:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_anonymous:
+        type: boolean
+      rating:
+        type: integer
+      reviewer_id:
+        description: Null if anonymous
+        type: string
+      submission_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  evaluation.PeerReviewSummaryResponse:
+    properties:
+      average_rating:
+        type: number
+      reviews:
+        items:
+          $ref: '#/definitions/evaluation.PeerReviewResponse'
+        type: array
+      total_reviews:
+        type: integer
+    type: object
+  evaluation.RubricCriteriaResponse:
+    properties:
+      assignment_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      max_score:
+        type: integer
+      position:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+      weight:
+        type: number
+    type: object
+  evaluation.SubmissionEvaluationResponse:
+    properties:
+      comment:
+        type: string
+      created_at:
+        type: string
+      criteria_id:
+        type: string
+      evaluated_by:
+        type: string
+      id:
+        type: string
+      score:
+        type: integer
+      submission_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  evaluation.UpdatePeerReviewRequest:
+    properties:
+      comment:
+        type: string
+      rating:
+        maximum: 5
+        minimum: 1
+        type: integer
+    type: object
+  evaluation.UpdateRubricCriteriaRequest:
+    properties:
+      description:
+        type: string
+      max_score:
+        minimum: 1
+        type: integer
+      position:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+      weight:
+        type: number
+    type: object
+  instructor.CreateInstructorRequest:
+    properties:
+      bio:
+        type: string
+      email:
+        example: instructor@example.com
+        type: string
+      experience_years:
+        example: 5
+        type: integer
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+      password:
+        example: password123
+        minLength: 8
+        type: string
+      phone:
+        example: "+1234567890"
+        type: string
+      qualification:
+        example: PhD in Computer Science
+        type: string
+      social_links:
+        additionalProperties:
+          type: string
+        type: object
+      specialty:
+        example: Web Development
+        type: string
+      website:
+        example: https://johndoe.com
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    type: object
+  instructor.InstructorPublicResponse:
+    properties:
+      avatar:
+        type: string
+      bio:
+        type: string
+      experience_years:
+        type: integer
+      first_name:
+        type: string
+      id:
+        type: string
+      is_verified:
+        type: boolean
+      last_name:
+        type: string
+      qualification:
+        type: string
+      rating:
+        type: number
+      social_links:
+        additionalProperties:
+          type: string
+        type: object
+      specialty:
+        type: string
+      total_courses:
+        type: integer
+      total_reviews:
+        type: integer
+      total_students:
+        type: integer
+      website:
+        type: string
+    type: object
+  instructor.InstructorResponse:
+    properties:
+      avatar:
+        type: string
+      bio:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      experience_years:
+        type: integer
+      first_name:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      is_verified:
+        type: boolean
+      last_name:
+        type: string
+      phone:
+        type: string
+      qualification:
+        type: string
+      rating:
+        type: number
+      social_links:
+        additionalProperties:
+          type: string
+        type: object
+      specialty:
+        type: string
+      total_courses:
+        type: integer
+      total_reviews:
+        type: integer
+      total_students:
+        type: integer
+      updated_at:
+        type: string
+      user_id:
+        type: string
+      verified_at:
+        type: string
+      website:
+        type: string
+    type: object
+  instructor.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  instructor.PaginatedInstructorsResponse:
+    properties:
+      instructors:
+        items:
+          $ref: '#/definitions/instructor.InstructorPublicResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  instructor.UpdateInstructorRequest:
+    properties:
+      bio:
+        type: string
+      experience_years:
+        type: integer
+      qualification:
+        type: string
+      social_links:
+        additionalProperties:
+          type: string
+        type: object
+      specialty:
+        example: Web Development
+        type: string
+      website:
+        type: string
+    type: object
+  instructor.VerifyInstructorRequest:
+    properties:
+      is_verified:
+        type: boolean
+    required:
+    - is_verified
+    type: object
+  learner.CreateLearnerRequest:
+    properties:
+      bio:
+        type: string
+      email:
+        example: learner@example.com
+        type: string
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+      learning_goals:
+        items:
+          type: string
+        type: array
+      password:
+        example: password123
+        minLength: 8
+        type: string
+      phone:
+        example: "+1234567890"
+        type: string
+      skill_level:
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        example: beginner
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    type: object
+  learner.LearnerPublicResponse:
+    properties:
+      avatar:
+        type: string
+      bio:
+        type: string
+      certificates:
+        type: integer
+      current_streak:
+        type: integer
+      first_name:
+        type: string
+      id:
+        type: string
+      last_name:
+        type: string
+      skill_level:
+        type: string
+      total_courses_completed:
+        type: integer
+    type: object
+  learner.LearnerResponse:
+    properties:
+      avatar:
+        type: string
+      bio:
+        type: string
+      certificates:
+        type: integer
+      created_at:
+        type: string
+      current_streak:
+        type: integer
+      email:
+        type: string
+      first_name:
+        type: string
+      id:
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      is_active:
+        type: boolean
+      last_active_at:
+        type: string
+      last_name:
+        type: string
+      learning_goals:
+        items:
+          type: string
+        type: array
+      longest_streak:
+        type: integer
+      phone:
+        type: string
+      skill_level:
+        type: string
+      total_courses_completed:
+        type: integer
+      total_courses_enrolled:
+        type: integer
+      total_learning_hours:
+        type: number
+      updated_at:
+        type: string
+      user_id:
+        type: string
+    type: object
+  learner.LearnerStatsResponse:
+    properties:
+      certificates:
+        type: integer
+      completion_rate:
+        type: number
+      current_streak:
+        type: integer
+      longest_streak:
+        type: integer
+      total_courses_completed:
+        type: integer
+      total_courses_enrolled:
+        type: integer
+      total_learning_hours:
+        type: number
+    type: object
+  learner.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  learner.PaginatedLearnersResponse:
+    properties:
+      learners:
+        items:
+          $ref: '#/definitions/learner.LearnerPublicResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  learner.UpdateLearnerRequest:
+    properties:
+      bio:
+        type: string
+      interests:
+        items:
+          type: string
+        type: array
+      learning_goals:
+        items:
+          type: string
+        type: array
+      skill_level:
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        type: string
+    type: object
+  learner.UpdateLearnerStatsRequest:
+    properties:
+      certificates:
+        type: integer
+      current_streak:
+        type: integer
+      longest_streak:
+        type: integer
+      total_courses_completed:
+        type: integer
+      total_courses_enrolled:
+        type: integer
+      total_learning_hours:
+        type: number
+    type: object
+  lesson.CreateLessonRequest:
+    properties:
+      content:
+        type: string
+      content_type:
+        type: string
+      content_url:
+        type: string
+      course_id:
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      is_mandatory:
+        type: boolean
+      is_preview:
+        type: boolean
+      position:
+        type: integer
+      resources:
+        type: string
+      section_id:
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    required:
+    - course_id
+    - section_id
+    - title
+    type: object
+  lesson.LessonResponse:
+    properties:
+      content:
+        type: string
+      content_type:
+        type: string
+      content_url:
+        type: string
+      course_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      id:
+        type: string
+      is_mandatory:
+        type: boolean
+      is_preview:
+        type: boolean
+      is_published:
+        type: boolean
+      position:
+        type: integer
+      resources:
+        type: string
+      section_id:
+        type: string
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  lesson.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  lesson.UpdateLessonRequest:
+    properties:
+      content:
+        type: string
+      content_type:
+        type: string
+      content_url:
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      is_mandatory:
+        type: boolean
+      is_preview:
+        type: boolean
+      is_published:
+        type: boolean
+      position:
+        type: integer
+      resources:
+        type: string
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    type: object
+  progress.CourseProgressResponse:
+    properties:
+      completed_at:
+        type: string
+      completed_items:
+        type: integer
+      completion_percent:
+        type: number
+      course_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      last_access_at:
+        type: string
+      learner_id:
+        type: string
+      started_at:
+        type: string
+      total_items:
+        type: integer
+      total_time_spent_seconds:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  progress.DetailedCourseProgressResponse:
+    properties:
+      course_progress:
+        $ref: '#/definitions/progress.CourseProgressResponse'
+      item_progress:
+        items:
+          $ref: '#/definitions/progress.ItemProgressResponse'
+        type: array
+    type: object
+  progress.ItemProgressResponse:
+    properties:
+      attempt_count:
+        type: integer
+      completed_at:
+        type: string
+      completion_percent:
+        type: number
+      created_at:
+        type: string
+      curriculum_item_id:
+        type: string
+      id:
+        type: string
+      is_completed:
+        type: boolean
+      is_started:
+        type: boolean
+      last_access_at:
+        type: string
+      learner_id:
+        type: string
+      max_score:
+        type: integer
+      score:
+        type: integer
+      started_at:
+        type: string
+      time_spent_seconds:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  progress.UpdateItemProgressRequest:
+    properties:
+      completion_percent:
+        type: number
+      is_completed:
+        type: boolean
+      is_started:
+        type: boolean
+      max_score:
+        type: integer
+      score:
+        type: integer
+      time_spent_seconds:
+        type: integer
+    type: object
+  question.BulkCreateQuestionsRequest:
+    properties:
+      questions:
+        items:
+          $ref: '#/definitions/question.CreateQuestionRequest'
+        minItems: 1
+        type: array
+      quiz_id:
+        type: string
+    required:
+    - questions
+    - quiz_id
+    type: object
+  question.CreateQuestionRequest:
+    properties:
+      correct_answer:
+        description: JSON for multiple answers or single answer
+        type: string
+      explanation:
+        type: string
+      image_url:
+        type: string
+      options:
+        description: JSON array for multiple choice
+        type: string
+      points:
+        type: integer
+      position:
+        type: integer
+      question:
+        type: string
+      quiz_id:
+        type: string
+      type:
+        $ref: '#/definitions/question.QuestionType'
+    required:
+    - question
+    - quiz_id
+    - type
+    type: object
+  question.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  question.QuestionResponse:
+    properties:
+      correct_answer:
+        description: Hidden for learners during quiz
+        type: string
+      created_at:
+        type: string
+      explanation:
+        description: Hidden for learners during quiz
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      options:
+        type: string
+      points:
+        type: integer
+      position:
+        type: integer
+      question:
+        type: string
+      quiz_id:
+        type: string
+      type:
+        $ref: '#/definitions/question.QuestionType'
+      updated_at:
+        type: string
+    type: object
+  question.QuestionType:
+    enum:
+    - multiple_choice
+    - true_false
+    - short_answer
+    - fill_blank
+    type: string
+    x-enum-varnames:
+    - QuestionMultipleChoice
+    - QuestionTrueFalse
+    - QuestionShortAnswer
+    - QuestionFillBlank
+  question.ReorderQuestionsRequest:
+    properties:
+      questions:
+        items:
+          properties:
+            id:
+              type: string
+            position:
+              type: integer
+          required:
+          - id
+          - position
+          type: object
+        minItems: 1
+        type: array
+    required:
+    - questions
+    type: object
+  question.UpdateQuestionRequest:
+    properties:
+      correct_answer:
+        type: string
+      explanation:
+        type: string
+      image_url:
+        type: string
+      options:
+        type: string
+      points:
+        type: integer
+      position:
+        type: integer
+      question:
+        type: string
+      type:
+        $ref: '#/definitions/question.QuestionType'
+    type: object
+  quiz.CreateQuizRequest:
+    properties:
+      course_id:
+        type: string
+      description:
+        type: string
+      instructions:
+        type: string
+      lesson_id:
+        type: string
+      max_attempts:
+        type: integer
+      passing_score_percent:
+        type: integer
+      position:
+        type: integer
+      section_id:
+        type: string
+      show_answers:
+        type: boolean
+      show_results:
+        type: boolean
+      shuffle_options:
+        type: boolean
+      shuffle_questions:
+        type: boolean
+      time_limit_minutes:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    required:
+    - course_id
+    - title
+    type: object
+  quiz.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  quiz.PaginatedAttemptsResponse:
+    properties:
+      attempts:
+        items:
+          $ref: '#/definitions/quiz.QuizAttemptResponse'
+        type: array
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  quiz.PaginatedQuizzesResponse:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      quizzes:
+        items:
+          $ref: '#/definitions/quiz.QuizResponse'
+        type: array
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  quiz.PublishQuizRequest:
+    properties:
+      is_published:
+        type: boolean
+    type: object
+  quiz.QuestionResponse:
+    properties:
+      correct_answer:
+        description: Hidden for learners during quiz
+        type: string
+      created_at:
+        type: string
+      explanation:
+        description: Hidden for learners during quiz
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      options:
+        type: string
+      points:
+        type: integer
+      position:
+        type: integer
+      question:
+        type: string
+      quiz_id:
+        type: string
+      type:
+        $ref: '#/definitions/quiz.QuestionType'
+      updated_at:
+        type: string
+    type: object
+  quiz.QuestionType:
+    enum:
+    - multiple_choice
+    - true_false
+    - short_answer
+    - fill_blank
+    type: string
+    x-enum-varnames:
+    - QuestionMultipleChoice
+    - QuestionTrueFalse
+    - QuestionShortAnswer
+    - QuestionFillBlank
+  quiz.QuizAttemptResponse:
+    properties:
+      answers:
+        type: string
+      attempt_number:
+        type: integer
+      completed_at:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      is_passed:
+        type: boolean
+      learner_id:
+        type: string
+      percentage:
+        type: number
+      quiz_id:
+        type: string
+      score:
+        type: integer
+      started_at:
+        type: string
+      time_spent_seconds:
+        type: integer
+      total_points:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  quiz.QuizResponse:
+    properties:
+      course_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      instructions:
+        type: string
+      is_published:
+        type: boolean
+      lesson_id:
+        type: string
+      max_attempts:
+        type: integer
+      passing_score_percent:
+        type: integer
+      position:
+        type: integer
+      questions:
+        items:
+          $ref: '#/definitions/quiz.QuestionResponse'
+        type: array
+      section_id:
+        type: string
+      show_answers:
+        type: boolean
+      show_results:
+        type: boolean
+      shuffle_options:
+        type: boolean
+      shuffle_questions:
+        type: boolean
+      time_limit_minutes:
+        type: integer
+      title:
+        type: string
+      total_points:
+        type: integer
+      total_questions:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  quiz.QuizResultResponse:
+    properties:
+      attempt:
+        $ref: '#/definitions/quiz.QuizAttemptResponse'
+      questions:
+        description: With answers if show_answers is true
+        items:
+          $ref: '#/definitions/quiz.QuestionResponse'
+        type: array
+      quiz:
+        $ref: '#/definitions/quiz.QuizResponse'
+    type: object
+  quiz.StartQuizAttemptRequest:
+    properties:
+      quiz_id:
+        type: string
+    required:
+    - quiz_id
+    type: object
+  quiz.SubmitQuizAnswersRequest:
+    properties:
+      answers:
+        description: JSON array of answer objects
+        type: string
+    required:
+    - answers
+    type: object
+  quiz.UpdateQuizRequest:
+    properties:
+      description:
+        type: string
+      instructions:
+        type: string
+      is_published:
+        type: boolean
+      max_attempts:
+        type: integer
+      passing_score_percent:
+        type: integer
+      position:
+        type: integer
+      show_answers:
+        type: boolean
+      show_results:
+        type: boolean
+      shuffle_options:
+        type: boolean
+      shuffle_questions:
+        type: boolean
+      time_limit_minutes:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    type: object
+  response.Response:
+    properties:
+      data: {}
+      error:
+        type: string
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  section.CreateSectionRequest:
+    properties:
+      course_id:
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      position:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    required:
+    - course_id
+    - title
+    type: object
+  section.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  section.SectionResponse:
+    properties:
+      course_id:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      id:
+        type: string
+      is_published:
+        type: boolean
+      position:
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  section.UpdateSectionRequest:
+    properties:
+      description:
+        type: string
+      duration_minutes:
+        type: integer
+      is_published:
+        type: boolean
+      position:
+        type: integer
+      title:
+        maxLength: 255
+        minLength: 3
+        type: string
+    type: object
+  submission.GradeSubmissionRequest:
+    properties:
+      feedback:
+        type: string
+      score:
+        minimum: 0
+        type: integer
+      status:
+        type: string
+    required:
+    - score
+    type: object
+  submission.MessageResponse:
+    properties:
+      message:
+        type: string
+    type: object
+  submission.PaginatedSubmissionsResponse:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      submissions:
+        items:
+          $ref: '#/definitions/submission.SubmissionResponse'
+        type: array
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  submission.SubmissionResponse:
+    properties:
+      assignment_id:
+        type: string
+      attempt_number:
+        type: integer
+      content:
+        type: string
+      created_at:
+        type: string
+      feedback:
+        type: string
+      file_url:
+        type: string
+      files:
+        type: string
+      graded_at:
+        type: string
+      graded_by:
+        type: string
+      id:
+        type: string
+      is_late:
+        type: boolean
+      learner_id:
+        type: string
+      score:
+        type: integer
+      status:
+        type: string
+      submitted_at:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  submission.SubmitAssignmentRequest:
+    properties:
+      assignment_id:
+        type: string
+      content:
+        type: string
+      file_url:
+        type: string
+      files:
+        type: string
+    required:
+    - assignment_id
+    type: object
+  submission.UpdateSubmissionRequest:
+    properties:
+      content:
+        type: string
+      file_url:
+        type: string
+      files:
+        type: string
+    type: object
+  user.AdminUpdateUserRequest:
+    properties:
+      email:
+        example: user@example.com
+        type: string
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      is_active:
+        type: boolean
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+    type: object
+  user.AuthResponse:
+    properties:
+      access_token:
+        example: eyJhbGciOiJIUzI1NiIs...
+        type: string
+      expires_in:
+        example: 86400
+        type: integer
+      refresh_token:
+        example: eyJhbGciOiJIUzI1NiIs...
+        type: string
+      user:
+        $ref: '#/definitions/user.UserResponse'
+    type: object
+  user.ChangePasswordRequest:
+    properties:
+      current_password:
+        example: oldpassword123
+        type: string
+      new_password:
+        example: newpassword123
+        minLength: 8
+        type: string
+    required:
+    - current_password
+    - new_password
+    type: object
+  user.ChangeRoleRequest:
+    properties:
+      role:
+        enum:
+        - user
+        - admin
+        example: admin
+        type: string
+    required:
+    - role
+    type: object
+  user.LoginRequest:
+    properties:
+      email:
+        example: user@example.com
+        type: string
+      password:
+        example: password123
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  user.MessageResponse:
+    properties:
+      message:
+        example: Operation successful
+        type: string
+    type: object
+  user.PaginatedUsersResponse:
+    properties:
+      limit:
+        example: 10
+        type: integer
+      page:
+        example: 1
+        type: integer
+      total:
+        example: 100
+        type: integer
+      total_pages:
+        example: 10
+        type: integer
+      users:
+        items:
+          $ref: '#/definitions/user.UserResponse'
+        type: array
+    type: object
+  user.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  user.RegisterRequest:
+    properties:
+      email:
+        example: user@example.com
+        type: string
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+      password:
+        example: password123
+        minLength: 8
+        type: string
+    required:
+    - email
+    - first_name
+    - last_name
+    - password
+    type: object
+  user.Role:
+    enum:
+    - user
+    - admin
+    - guest
+    - learner
+    - instructor
+    - superadmin
+    type: string
+    x-enum-varnames:
+    - RoleUser
+    - RoleAdmin
+    - RoleGuest
+    - RoleLearner
+    - RoleInstructor
+    - RoleSuperAdmin
+  user.TokenResponse:
+    properties:
+      access_token:
+        example: eyJhbGciOiJIUzI1NiIs...
+        type: string
+      expires_in:
+        example: 86400
+        type: integer
+      refresh_token:
+        example: eyJhbGciOiJIUzI1NiIs...
+        type: string
+    type: object
+  user.UpdateProfileRequest:
+    properties:
+      email:
+        example: newemail@example.com
+        type: string
+      first_name:
+        example: John
+        minLength: 2
+        type: string
+      last_name:
+        example: Doe
+        minLength: 2
+        type: string
+    type: object
+  user.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        example: user@example.com
+        type: string
+      first_name:
+        example: John
+        type: string
+      id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      is_active:
+        example: true
+        type: boolean
+      last_name:
+        example: Doe
+        type: string
+      role:
+        allOf:
+        - $ref: '#/definitions/user.Role'
+        example: user
+      updated_at:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: Full-featured Learning Management System API with JWT authentication,
+    RBAC, courses, curriculum, assignments, quizzes, submissions, evaluations, and
+    progress tracking
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Educational Platform API
+  version: "2.1"
+paths:
+  /admin/admins:
+    get:
+      description: Get list of all admins with pagination
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.PaginatedAdminsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get all admins
+      tags:
+      - Admin
+    post:
+      consumes:
+      - application/json
+      description: Create a new admin user (Super Admin only)
+      parameters:
+      - description: Admin details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/admin.CreateAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/admin.AdminResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create new admin
+      tags:
+      - Admin
+  /admin/admins/{id}:
+    delete:
+      description: Delete an admin (Super Admin only)
+      parameters:
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete admin
+      tags:
+      - Admin
+    get:
+      description: Get admin details by ID
+      parameters:
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.AdminResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get admin by ID
+      tags:
+      - Admin
+    put:
+      consumes:
+      - application/json
+      description: Update admin details
+      parameters:
+      - description: Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/admin.UpdateAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.AdminResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update admin
+      tags:
+      - Admin
+  /admin/courses:
+    get:
+      description: Get list of all courses with pagination (Admin/Super Admin only)
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.PaginatedCoursesResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all courses (Admin)
+      tags:
+      - Course
+  /admin/courses/{id}:
+    delete:
+      description: Delete a course (Admin/Super Admin only)
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete course (Admin)
+      tags:
+      - Course
+  /admin/instructors:
+    get:
+      description: Get list of all instructors including unverified
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.PaginatedInstructorsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all instructors (Admin)
+      tags:
+      - Instructor
+    post:
+      consumes:
+      - application/json
+      description: Create a new instructor account
+      parameters:
+      - description: Instructor details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/instructor.CreateInstructorRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create instructor (Admin)
+      tags:
+      - Instructor
+  /admin/instructors/{id}:
+    delete:
+      description: Delete an instructor
+      parameters:
+      - description: Instructor ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete instructor (Admin)
+      tags:
+      - Instructor
+    put:
+      consumes:
+      - application/json
+      description: Update instructor details
+      parameters:
+      - description: Instructor ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/instructor.UpdateInstructorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update instructor (Admin)
+      tags:
+      - Instructor
+  /admin/instructors/{id}/verify:
+    patch:
+      consumes:
+      - application/json
+      description: Verify or unverify an instructor
+      parameters:
+      - description: Instructor ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Verification status
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/instructor.VerifyInstructorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Verify instructor (Admin)
+      tags:
+      - Instructor
+  /admin/learners:
+    get:
+      description: Get list of all learners
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.PaginatedLearnersResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all learners (Admin)
+      tags:
+      - Learner
+    post:
+      consumes:
+      - application/json
+      description: Create a new learner account
+      parameters:
+      - description: Learner details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/learner.CreateLearnerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create learner (Admin)
+      tags:
+      - Learner
+  /admin/learners/{id}:
+    delete:
+      description: Delete a learner
+      parameters:
+      - description: Learner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete learner (Admin)
+      tags:
+      - Learner
+    put:
+      consumes:
+      - application/json
+      description: Update learner details
+      parameters:
+      - description: Learner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/learner.UpdateLearnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update learner (Admin)
+      tags:
+      - Learner
+  /admin/learners/{id}/stats:
+    patch:
+      consumes:
+      - application/json
+      description: Update learner learning statistics
+      parameters:
+      - description: Learner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Stats details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/learner.UpdateLearnerStatsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update learner stats (Admin)
+      tags:
+      - Learner
+  /admin/me:
+    get:
+      description: Get current admin's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.AdminResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get my admin profile
+      tags:
+      - Admin
+    put:
+      consumes:
+      - application/json
+      description: Update current admin's profile
+      parameters:
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/admin.UpdateAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.AdminResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update my admin profile
+      tags:
+      - Admin
+  /admin/super-admins:
+    post:
+      consumes:
+      - application/json
+      description: Create a new super admin (Super Admin only)
+      parameters:
+      - description: Super admin details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/admin.CreateSuperAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/admin.SuperAdminResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create super admin
+      tags:
+      - SuperAdmin
+  /admin/super-admins/{id}:
+    delete:
+      description: Delete a super admin
+      parameters:
+      - description: Super Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete super admin
+      tags:
+      - SuperAdmin
+    get:
+      description: Get super admin details by ID
+      parameters:
+      - description: Super Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.SuperAdminResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get super admin by ID
+      tags:
+      - SuperAdmin
+    put:
+      consumes:
+      - application/json
+      description: Update super admin details
+      parameters:
+      - description: Super Admin ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/admin.UpdateSuperAdminRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/admin.SuperAdminResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update super admin
+      tags:
+      - SuperAdmin
+  /admin/users:
+    get:
+      description: Get paginated list of all users
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.PaginatedUsersResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: List all users (Admin)
+      tags:
+      - admin
+  /admin/users/{id}:
+    delete:
+      description: Soft delete a user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.MessageResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete user (Admin)
+      tags:
+      - admin
+    get:
+      description: Get a specific user's details
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get user by ID (Admin)
+      tags:
+      - admin
+    put:
+      consumes:
+      - application/json
+      description: Update a user's details
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: User update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.AdminUpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update user (Admin)
+      tags:
+      - admin
+  /admin/users/{id}/activate:
+    post:
+      description: Reactivate a deactivated or deleted user
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.MessageResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Activate user (Admin)
+      tags:
+      - admin
+  /admin/users/{id}/role:
+    put:
+      consumes:
+      - application/json
+      description: Change a user's role
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: New role
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.ChangeRoleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Change user role (Admin)
+      tags:
+      - admin
+  /assignments:
+    post:
+      consumes:
+      - application/json
+      description: Create a new assignment (Instructor only)
+      parameters:
+      - description: Assignment details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/assignment.CreateAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/assignment.AssignmentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create assignment
+      tags:
+      - Assignment
+  /assignments/{id}:
+    delete:
+      description: Delete an assignment (Instructor only)
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/assignment.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete assignment
+      tags:
+      - Assignment
+    get:
+      description: Get assignment details
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/assignment.AssignmentResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get assignment by ID
+      tags:
+      - Assignment
+    put:
+      consumes:
+      - application/json
+      description: Update assignment details (Instructor only)
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/assignment.UpdateAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/assignment.AssignmentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update assignment
+      tags:
+      - Assignment
+  /assignments/{id}/criteria:
+    get:
+      description: Get all criteria for an assignment
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/evaluation.RubricCriteriaResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get criteria by assignment
+      tags:
+      - Evaluation
+  /assignments/{id}/my-submissions:
+    get:
+      description: Get current learner's submissions for a specific assignment
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/submission.SubmissionResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get my submissions for an assignment
+      tags:
+      - Submission
+  /assignments/{id}/submissions:
+    get:
+      description: Get all submissions for an assignment (Instructor only)
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/assignment.PaginatedSubmissionsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get assignment submissions
+      tags:
+      - Assignment
+  /assignments/{id}/submit:
+    post:
+      consumes:
+      - application/json
+      description: Submit assignment (Learner only)
+      parameters:
+      - description: Assignment ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Submission details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/assignment.SubmitAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/assignment.SubmissionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Submit assignment
+      tags:
+      - Assignment
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user and return JWT tokens
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: User login
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Get new access token using refresh token
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.TokenResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Refresh access token
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account
+      parameters:
+      - description: Registration details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.RegisterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.AuthResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Register a new user
+      tags:
+      - auth
+  /courses:
+    get:
+      description: Get list of all published courses with filters
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      - description: Category filter
+        in: query
+        name: category
+        type: string
+      - description: Level filter
+        enum:
+        - beginner
+        - intermediate
+        - advanced
+        in: query
+        name: level
+        type: string
+      - description: Search term
+        in: query
+        name: search
+        type: string
+      - description: Sort by
+        enum:
+        - newest
+        - popular
+        - rating
+        - price
+        in: query
+        name: sort_by
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.PaginatedCoursesResponse'
+      summary: Get all published courses
+      tags:
+      - Course
+    post:
+      consumes:
+      - application/json
+      description: Create a new course (Instructor only)
+      parameters:
+      - description: Course details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/course.CreateCourseRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/course.CourseResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a new course
+      tags:
+      - Course
+  /courses/{id}:
+    delete:
+      description: Delete a course (Instructor only)
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete course
+      tags:
+      - Course
+    get:
+      description: Get course details by ID
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.CourseResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get course by ID
+      tags:
+      - Course
+    put:
+      consumes:
+      - application/json
+      description: Update course details (Instructor only)
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/course.UpdateCourseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.CourseResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update course
+      tags:
+      - Course
+  /courses/{id}/assignments:
+    get:
+      description: Get all assignments for a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/assignment.PaginatedAssignmentsResponse'
+      summary: Get course assignments
+      tags:
+      - Assignment
+  /courses/{id}/check-enrollment:
+    get:
+      description: Check if learner is enrolled in a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: boolean
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Check enrollment status
+      tags:
+      - Enrollment
+  /courses/{id}/enroll:
+    post:
+      description: Enroll learner in a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/course.EnrollmentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Enroll in course
+      tags:
+      - Enrollment
+  /courses/{id}/enrollments:
+    get:
+      description: Get all enrollments for a course (Instructor only)
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.PaginatedEnrollmentsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get course enrollments
+      tags:
+      - Enrollment
+  /courses/{id}/lessons:
+    get:
+      description: Get all lessons for a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/lesson.LessonResponse'
+            type: array
+      summary: Get lessons by course
+      tags:
+      - Lesson
+  /courses/{id}/progress:
+    patch:
+      consumes:
+      - application/json
+      description: Update learner's course progress
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Progress details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/course.UpdateProgressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.EnrollmentResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update course progress
+      tags:
+      - Enrollment
+  /courses/{id}/quizzes:
+    get:
+      description: Get all quizzes for a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.PaginatedQuizzesResponse'
+      summary: Get quizzes by course
+      tags:
+      - Quiz
+  /courses/{id}/sections:
+    get:
+      description: Get all sections for a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/section.SectionResponse'
+            type: array
+      summary: Get sections by course
+      tags:
+      - Section
+  /courses/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      description: Update course status (Instructor only)
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Status
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/course.PublishCourseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.CourseResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Publish/Unpublish course
+      tags:
+      - Course
+  /courses/{id}/unenroll:
+    delete:
+      description: Unenroll learner from a course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Unenroll from course
+      tags:
+      - Enrollment
+  /courses/my-courses:
+    get:
+      description: Get courses created by the instructor
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.PaginatedCoursesResponse'
+      security:
+      - BearerAuth: []
+      summary: Get my courses
+      tags:
+      - Course
+  /courses/slug/{slug}:
+    get:
+      description: Get course details by slug
+      parameters:
+      - description: Course Slug
+        in: path
+        name: slug
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.CourseResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get course by slug
+      tags:
+      - Course
+  /curriculum/courses/{course_id}:
+    get:
+      description: Get full course curriculum with all items (hierarchical structure)
+      parameters:
+      - description: Course ID
+        in: path
+        name: course_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/curriculum.FullCurriculumResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get course curriculum
+      tags:
+      - Curriculum
+  /curriculum/items:
+    post:
+      consumes:
+      - application/json
+      description: Add a section/lesson/assignment/quiz to course curriculum
+      parameters:
+      - description: Curriculum item details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/curriculum.AddCurriculumItemRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/curriculum.CurriculumItemResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Add curriculum item
+      tags:
+      - Curriculum
+  /curriculum/items/{id}:
+    delete:
+      description: Remove item from curriculum
+      parameters:
+      - description: Curriculum Item ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/curriculum.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete curriculum item
+      tags:
+      - Curriculum
+    get:
+      description: Get curriculum item by ID
+      parameters:
+      - description: Curriculum Item ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/curriculum.CurriculumItemResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get curriculum item
+      tags:
+      - Curriculum
+    put:
+      consumes:
+      - application/json
+      description: Update curriculum item details
+      parameters:
+      - description: Curriculum Item ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/curriculum.UpdateCurriculumItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/curriculum.CurriculumItemResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update curriculum item
+      tags:
+      - Curriculum
+  /curriculum/items/reorder:
+    put:
+      consumes:
+      - application/json
+      description: Reorder curriculum items
+      parameters:
+      - description: Item positions
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/curriculum.ReorderCurriculumItemsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/curriculum.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Reorder curriculum items
+      tags:
+      - Curriculum
+  /enrollments/my-courses:
+    get:
+      description: Get learner's enrolled courses
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/course.PaginatedEnrollmentsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get my enrollments
+      tags:
+      - Enrollment
+  /evaluation/criteria:
+    post:
+      consumes:
+      - application/json
+      description: Create evaluation criteria for an assignment
+      parameters:
+      - description: Criteria details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/evaluation.CreateRubricCriteriaRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/evaluation.RubricCriteriaResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create rubric criteria
+      tags:
+      - Evaluation
+  /evaluation/criteria/{id}:
+    delete:
+      description: Delete evaluation criteria
+      parameters:
+      - description: Criteria ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete criteria
+      tags:
+      - Evaluation
+    get:
+      description: Get criteria details by ID
+      parameters:
+      - description: Criteria ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.RubricCriteriaResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get criteria by ID
+      tags:
+      - Evaluation
+    put:
+      consumes:
+      - application/json
+      description: Update criteria details
+      parameters:
+      - description: Criteria ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/evaluation.UpdateRubricCriteriaRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.RubricCriteriaResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update criteria
+      tags:
+      - Evaluation
+  /evaluation/evaluations:
+    post:
+      consumes:
+      - application/json
+      description: Evaluate a submission based on criteria
+      parameters:
+      - description: Evaluation details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/evaluation.CreateSubmissionEvaluationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/evaluation.SubmissionEvaluationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create submission evaluation
+      tags:
+      - Evaluation
+  /evaluation/peer-reviews:
+    post:
+      consumes:
+      - application/json
+      description: Submit a peer review for a submission
+      parameters:
+      - description: Review details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/evaluation.CreatePeerReviewRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/evaluation.PeerReviewResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create peer review
+      tags:
+      - Evaluation
+  /evaluation/peer-reviews/{id}:
+    delete:
+      description: Delete a peer review
+      parameters:
+      - description: Review ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete peer review
+      tags:
+      - Evaluation
+    put:
+      consumes:
+      - application/json
+      description: Update peer review details
+      parameters:
+      - description: Review ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/evaluation.UpdatePeerReviewRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.PeerReviewResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update peer review
+      tags:
+      - Evaluation
+  /evaluation/peer-reviews/my-reviews:
+    get:
+      description: Get all peer reviews submitted by current user
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/evaluation.PeerReviewResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get my peer reviews
+      tags:
+      - Evaluation
+  /instructors:
+    get:
+      description: Get list of all verified instructors (public)
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.PaginatedInstructorsResponse'
+      summary: Get all verified instructors
+      tags:
+      - Instructor
+  /instructors/{id}:
+    get:
+      description: Get instructor public profile by ID
+      parameters:
+      - description: Instructor ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.InstructorPublicResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get instructor by ID
+      tags:
+      - Instructor
+  /instructors/me:
+    get:
+      description: Get current instructor's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get my instructor profile
+      tags:
+      - Instructor
+    put:
+      consumes:
+      - application/json
+      description: Update current instructor's profile
+      parameters:
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/instructor.UpdateInstructorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update my instructor profile
+      tags:
+      - Instructor
+  /instructors/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new instructor account
+      parameters:
+      - description: Instructor details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/instructor.CreateInstructorRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/instructor.InstructorResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Register as instructor
+      tags:
+      - Instructor
+  /learners/{id}:
+    get:
+      description: Get learner public profile by ID
+      parameters:
+      - description: Learner ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerPublicResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get learner by ID
+      tags:
+      - Learner
+  /learners/me:
+    get:
+      description: Get current learner's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get my learner profile
+      tags:
+      - Learner
+    put:
+      consumes:
+      - application/json
+      description: Update current learner's profile
+      parameters:
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/learner.UpdateLearnerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update my learner profile
+      tags:
+      - Learner
+  /learners/me/stats:
+    get:
+      description: Get current learner's learning statistics
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/learner.LearnerStatsResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get my learning stats
+      tags:
+      - Learner
+  /learners/register:
+    post:
+      consumes:
+      - application/json
+      description: Register a new learner account
+      parameters:
+      - description: Learner details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/learner.CreateLearnerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/learner.LearnerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Register as learner
+      tags:
+      - Learner
+  /lessons:
+    post:
+      consumes:
+      - application/json
+      description: Create a new lesson in a section (Instructor only)
+      parameters:
+      - description: Lesson details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/lesson.CreateLessonRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/lesson.LessonResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a new lesson
+      tags:
+      - Lesson
+  /lessons/{id}:
+    delete:
+      description: Delete a lesson (Instructor only)
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/lesson.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete lesson
+      tags:
+      - Lesson
+    get:
+      description: Get lesson details by ID
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/lesson.LessonResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get lesson by ID
+      tags:
+      - Lesson
+    put:
+      consumes:
+      - application/json
+      description: Update lesson details (Instructor only)
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/lesson.UpdateLessonRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/lesson.LessonResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update lesson
+      tags:
+      - Lesson
+  /progress/courses/{course_id}:
+    get:
+      description: Get learner's overall progress on a course with all items
+      parameters:
+      - description: Course ID
+        in: path
+        name: course_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/progress.DetailedCourseProgressResponse'
+      security:
+      - BearerAuth: []
+      summary: Get course progress
+      tags:
+      - Progress
+  /progress/courses/{course_id}/recalculate:
+    post:
+      description: Recalculate and update course progress based on all item progress
+      parameters:
+      - description: Course ID
+        in: path
+        name: course_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/progress.CourseProgressResponse'
+      security:
+      - BearerAuth: []
+      summary: Recalculate course progress
+      tags:
+      - Progress
+  /progress/items/{curriculum_item_id}:
+    get:
+      description: Get learner's progress on a curriculum item
+      parameters:
+      - description: Curriculum Item ID
+        in: path
+        name: curriculum_item_id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/progress.ItemProgressResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get curriculum item progress
+      tags:
+      - Progress
+    patch:
+      consumes:
+      - application/json
+      description: Update learner's progress on a curriculum item
+      parameters:
+      - description: Curriculum Item ID
+        in: path
+        name: curriculum_item_id
+        required: true
+        type: string
+      - description: Progress details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/progress.UpdateItemProgressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/progress.ItemProgressResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update curriculum item progress
+      tags:
+      - Progress
+  /progress/my-progress:
+    get:
+      description: Get all progress for current learner
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/progress.ItemProgressResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get my progress
+      tags:
+      - Progress
+  /questions:
+    post:
+      consumes:
+      - application/json
+      description: Create a new question for a quiz
+      parameters:
+      - description: Question details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/question.CreateQuestionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/question.QuestionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create question
+      tags:
+      - Question
+  /questions/{id}:
+    delete:
+      description: Delete a question
+      parameters:
+      - description: Question ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/question.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete question
+      tags:
+      - Question
+    get:
+      description: Get question details by ID
+      parameters:
+      - description: Question ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/question.QuestionResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get question by ID
+      tags:
+      - Question
+    put:
+      consumes:
+      - application/json
+      description: Update question details
+      parameters:
+      - description: Question ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/question.UpdateQuestionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/question.QuestionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update question
+      tags:
+      - Question
+  /questions/bulk:
+    post:
+      consumes:
+      - application/json
+      description: Create multiple questions for a quiz at once
+      parameters:
+      - description: Questions details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/question.BulkCreateQuestionsRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            items:
+              $ref: '#/definitions/question.QuestionResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Bulk create questions
+      tags:
+      - Question
+  /questions/reorder:
+    put:
+      consumes:
+      - application/json
+      description: Reorder questions in a quiz (Instructor only)
+      parameters:
+      - description: Question positions
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/question.ReorderQuestionsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/question.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Reorder questions
+      tags:
+      - Question
+  /quiz-attempts/{id}:
+    get:
+      description: Get quiz attempt details
+      parameters:
+      - description: Attempt ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizAttemptResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get quiz attempt by ID
+      tags:
+      - Quiz Attempt
+  /quiz-attempts/{id}/submit:
+    post:
+      consumes:
+      - application/json
+      description: Submit answers and complete quiz attempt
+      parameters:
+      - description: Attempt ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Answers
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/quiz.SubmitQuizAnswersRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizResultResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Submit quiz attempt
+      tags:
+      - Quiz Attempt
+  /quiz-attempts/my-attempts:
+    get:
+      description: Get all quiz attempts for the current learner
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.PaginatedAttemptsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all my quiz attempts
+      tags:
+      - Quiz Attempt
+  /quiz-attempts/start:
+    post:
+      consumes:
+      - application/json
+      description: Start a new quiz attempt
+      parameters:
+      - description: Quiz ID
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/quiz.StartQuizAttemptRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/quiz.QuizAttemptResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Start quiz attempt
+      tags:
+      - Quiz Attempt
+  /quizzes:
+    post:
+      consumes:
+      - application/json
+      description: Create a new quiz for a course
+      parameters:
+      - description: Quiz details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/quiz.CreateQuizRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/quiz.QuizResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create quiz
+      tags:
+      - Quiz
+  /quizzes/{id}:
+    delete:
+      description: Delete a quiz
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete quiz
+      tags:
+      - Quiz
+    get:
+      description: Get quiz details by ID
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get quiz by ID
+      tags:
+      - Quiz
+    put:
+      consumes:
+      - application/json
+      description: Update quiz details
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/quiz.UpdateQuizRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update quiz
+      tags:
+      - Quiz
+  /quizzes/{id}/attempts:
+    get:
+      description: Get all attempts for a quiz (instructor view)
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.PaginatedAttemptsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get attempts by quiz
+      tags:
+      - Quiz Attempt
+  /quizzes/{id}/full:
+    get:
+      description: Get quiz details with all questions
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get quiz with questions
+      tags:
+      - Quiz
+  /quizzes/{id}/my-attempts:
+    get:
+      description: Get current learner's attempts for a quiz
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/quiz.QuizAttemptResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get my quiz attempts
+      tags:
+      - Quiz Attempt
+  /quizzes/{id}/publish:
+    patch:
+      consumes:
+      - application/json
+      description: Publish or unpublish a quiz
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Publish status
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/quiz.PublishQuizRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/quiz.QuizResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Publish/Unpublish quiz
+      tags:
+      - Quiz
+  /quizzes/{id}/questions:
+    get:
+      description: Get all questions for a quiz
+      parameters:
+      - description: Quiz ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/question.QuestionResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get questions by quiz
+      tags:
+      - Question
+  /sections:
+    post:
+      consumes:
+      - application/json
+      description: Create a new section in a course (Instructor only)
+      parameters:
+      - description: Section details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/section.CreateSectionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/section.SectionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Create a new section
+      tags:
+      - Section
+  /sections/{id}:
+    delete:
+      description: Delete a section (Instructor only)
+      parameters:
+      - description: Section ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/section.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete section
+      tags:
+      - Section
+    get:
+      description: Get section details by ID
+      parameters:
+      - description: Section ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/section.SectionResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Get section by ID
+      tags:
+      - Section
+    put:
+      consumes:
+      - application/json
+      description: Update section details (Instructor only)
+      parameters:
+      - description: Section ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/section.UpdateSectionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/section.SectionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update section
+      tags:
+      - Section
+  /sections/{id}/lessons:
+    get:
+      description: Get all lessons for a section
+      parameters:
+      - description: Section ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/lesson.LessonResponse'
+            type: array
+      summary: Get lessons by section
+      tags:
+      - Lesson
+  /submissions:
+    post:
+      consumes:
+      - application/json
+      description: Submit an assignment (Learner only)
+      parameters:
+      - description: Submission details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/submission.SubmitAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/submission.SubmissionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Submit assignment
+      tags:
+      - Submission
+  /submissions/{id}:
+    delete:
+      description: Delete a submission
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/submission.MessageResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Delete submission
+      tags:
+      - Submission
+    get:
+      description: Get submission details
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/submission.SubmissionResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get submission by ID
+      tags:
+      - Submission
+    put:
+      consumes:
+      - application/json
+      description: Update submission details (Learner only, before grading)
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/submission.UpdateSubmissionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/submission.SubmissionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update submission
+      tags:
+      - Submission
+  /submissions/{id}/evaluations:
+    get:
+      description: Get detailed evaluations for a submission
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/evaluation.DetailedEvaluationResponse'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Get evaluations by submission
+      tags:
+      - Evaluation
+  /submissions/{id}/grade:
+    patch:
+      consumes:
+      - application/json
+      description: Grade a submission (Instructor/Admin only)
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Grade details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/submission.GradeSubmissionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/submission.SubmissionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Grade submission
+      tags:
+      - Submission
+  /submissions/{id}/peer-reviews:
+    get:
+      description: Get all peer reviews for a submission with summary
+      parameters:
+      - description: Submission ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/evaluation.PeerReviewSummaryResponse'
+      security:
+      - BearerAuth: []
+      summary: Get peer reviews by submission
+      tags:
+      - Evaluation
+  /submissions/my-submissions:
+    get:
+      description: Get current learner's submissions
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/submission.PaginatedSubmissionsResponse'
+      security:
+      - BearerAuth: []
+      summary: Get my submissions
+      tags:
+      - Submission
+  /users/me:
+    delete:
+      description: Deactivate the authenticated user's account
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.MessageResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Deactivate account
+      tags:
+      - users
+    get:
+      description: Get the authenticated user's profile
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Get current user profile
+      tags:
+      - users
+    put:
+      consumes:
+      - application/json
+      description: Update the authenticated user's profile
+      parameters:
+      - description: Profile update details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.UpdateProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.UserResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Update current user profile
+      tags:
+      - users
+  /users/me/password:
+    put:
+      consumes:
+      - application/json
+      description: Change the authenticated user's password
+      parameters:
+      - description: Password change details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/user.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/response.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/user.MessageResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/response.Response'
+      security:
+      - BearerAuth: []
+      summary: Change password
+      tags:
+      - users
+securityDefinitions:
+  BearerAuth:
+    description: Enter the token with the `Bearer ` prefix, e.g. "Bearer abcde12345"
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: Authentication - Register, Login, Refresh Token
+  name: auth
+- description: User profile and account management
+  name: users
+- description: Course CRUD, enrollment, progress
+  name: Course
+- description: Course enrollment and my enrollments
+  name: Enrollment
+- description: Curriculum items and course structure
+  name: Curriculum
+- description: Course sections
+  name: Section
+- description: Lessons
+  name: Lesson
+- description: Assignments and submissions
+  name: Assignment
+- description: Assignment submissions
+  name: Submission
+- description: Quizzes
+  name: Quiz
+- description: Quiz attempts
+  name: Quiz Attempt
+- description: Quiz questions
+  name: Question
+- description: Rubric criteria, evaluations, peer reviews
+  name: Evaluation
+- description: Learning progress tracking
+  name: Progress
+- description: Admin management - Admins, Super Admins, Admin profile
+  name: Admin
+- description: Admin user management - List, Update, Delete users
+  name: admin
+- description: Super Admin management
+  name: SuperAdmin
+- description: Instructor registration and profile
+  name: Instructor
+- description: Learner registration and profile
+  name: Learner

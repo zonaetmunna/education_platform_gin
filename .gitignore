@@ -1,0 +1,60 @@
+
+# ======================
+# Go build artifacts
+# ======================
+/bin/
+/dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# ======================
+# Go workspace files
+# ======================
+go.work
+go.work.sum
+
+# ======================
+# Environment variables
+# ======================
+.env
+.env.local
+.env.*.local
+
+# ======================
+# Logs
+# ======================
+*.log
+logs/
+
+# ======================
+# Temporary files
+# ======================
+tmp/
+temp/
+.air/
+.air.toml
+
+# ======================
+# IDE / Editor
+# ======================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ======================
+# OS files
+# ======================
+.DS_Store
+Thumbs.db
+
+# ======================
+# Coverage & reports
+# ======================
+coverage.out
+coverage.html
