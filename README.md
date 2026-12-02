@@ -1,254 +1,126 @@
-# User Management API
+# Education Platform API (Go + Gin)
 
-A production-ready RESTful API built with Go, Gin framework, PostgreSQL, and JWT authentication. This project follows a **modular architecture** pattern where each feature is self-contained.
+A REST backend for a learning management system: courses, lessons, assignments, quizzes, grading and learner progress, with JWT auth and role-based access.
 
-## Features
+## What it does
 
-- JWT Authentication (Access & Refresh tokens)
-- Role-Based Access Control (RBAC) - Admin & User roles
-- User CRUD operations
-- Password hashing with bcrypt
-- PostgreSQL with GORM ORM
-- Auto database migrations
-- Swagger/OpenAPI documentation
-- Modular architecture pattern
+- **Auth and roles:** register/login with JWT access and refresh tokens, bcrypt password hashing, and role-based access (`learner`, `instructor`, `admin`, `superadmin`, plus `user` and `guest`) enforced per route. A super admin is seeded on startup.
+- **Course authoring:** instructors create courses, sections, lessons and an ordered curriculum (with reorder), and publish courses by status.
+- **Enrollment:** learners enroll and unenroll; instructors and admins can view a course's enrollments.
+- **Quizzes:** question banks (with bulk create and reorder), configurable time limits, and automatic scoring of attempts against a passing score (default 60%).
+- **Assignments and evaluation:** learner submissions, instructor grading, rubric criteria, evaluations and peer reviews.
+- **Progress tracking:** per-item and per-course progress, with a recalculate endpoint.
+- **API docs:** Swagger UI generated from handler annotations.
 
-## Engineering Workflow
+## Architecture
 
-For any new task or change, follow this order:
-
-1. **Architecture** → Read [engineering/architecture/](engineering/architecture/) and [MODULE_ARCHITECTURE.md](MODULE_ARCHITECTURE.md)
-2. **Task Assignment** → Create/assign in [engineering/tasks/](engineering/tasks/)
-3. **Task Doing** → Implement with TDD and style guides
-4. **Task Update** → Update status in [engineering/tasks/TASKS.md](engineering/tasks/TASKS.md)
-5. **Review** → Self-review before considering done
-
-See [engineering/README.md](engineering/README.md) for details.
-
-## Project Structure
+Each feature is a self-contained module with the same layers:
 
 ```
-first_server/
-├── main.go                          # Application entry point
-├── docs/                            # Auto-generated Swagger documentation
-├── engineering/                     # Architecture & task management
-│   ├── README.md                    # Workflow overview
-│   ├── architecture/                # Architecture docs
-│   └── tasks/                       # Task assignment & tracking
-├── internal/
-│   ├── modules/                     # Feature modules (self-contained)
-│   │   └── user/                    # User module
-│   │       ├── model.go             # User entity/model
-│   │       ├── dto.go               # Request/Response DTOs
-│   │       ├── repository.go        # Data access layer
-│   │       ├── service.go           # Business logic
-│   │       ├── handler.go           # HTTP handlers
-│   │       └── routes.go            # Route registration
-│   ├── middleware/                  # Shared middleware
-│   │   ├── auth.go                  # JWT authentication
-│   │   └── rbac.go                  # Role-based access control
-│   └── pkg/                         # Shared packages
-│       ├── config/config.go         # Configuration management
-│       ├── database/postgres.go     # Database connection
-│       ├── jwt/jwt.go               # JWT utilities
-│       ├── password/password.go     # Password hashing
-│       └── response/response.go     # API response helpers
-├── .env.example                     # Environment variables template
-├── go.mod                           # Go module definition
-└── go.sum                           # Dependency checksums
+HTTP request
+   │
+   ▼
+Gin router ── middleware: AuthMiddleware (JWT) → RoleRequired(...)
+   │
+   ▼
+handler.go     parse/validate DTOs, write JSON responses
+   │
+   ▼
+service.go     business rules (scoring, enrollment, progress)
+   │
+   ▼
+repository.go  GORM queries
+   │
+   ▼
+PostgreSQL     (schema created by GORM AutoMigrate on startup)
 ```
 
-## Modular Architecture
+Modules: `user`, `admin`, `instructor`, `learner`, `course`, `curriculum`, `section`, `lesson`, `assignment`, `submission`, `quiz`, `question`, `evaluation`, `progress`. Shared code (config, DB, JWT, password, response helpers, seed) lives in `internal/pkg/`.
 
-This project follows a **modular/feature-based architecture**:
+## Tech stack
 
-- **Modules** (`internal/modules/`): Each feature is a self-contained module with its own model, DTOs, repository, service, handler, and routes
-- **Middleware** (`internal/middleware/`): Shared middleware used across modules
-- **Packages** (`internal/pkg/`): Shared utilities and infrastructure code
+| Area | Technology |
+|---|---|
+| Language | Go 1.23 |
+| HTTP | Gin |
+| Database | PostgreSQL, GORM (`gorm.io/driver/postgres`) |
+| Auth | `golang-jwt/jwt/v5`, bcrypt (`golang.org/x/crypto`) |
+| API docs | swaggo/swag, gin-swagger |
+| Config | godotenv |
+| Testing | Go `testing`, testify |
 
-### Adding a New Module
+## Key engineering decisions
 
-1. Create a new folder under `internal/modules/` (e.g., `internal/modules/product/`)
-2. Add the following files:
-   - `model.go` - Entity definition
-   - `dto.go` - Request/Response DTOs
-   - `repository.go` - Database operations
-   - `service.go` - Business logic
-   - `handler.go` - HTTP handlers with Swagger annotations
-   - `routes.go` - Route registration function
-3. Register routes in `main.go`:
-   ```go
-   product.RegisterRoutes(v1)
-   ```
+- **Module-per-feature layout.** Every module has `model.go`, `dto.go`, `repository.go`, `service.go`, `handler.go`, `routes.go`, and registers itself with one call in `main.go`. Adding a feature does not touch other modules.
+- **Authorization at the route level.** `RoleRequired("instructor", "admin", ...)` is attached per route, so the access rules can be read straight from each `routes.go`.
+- **DTOs separate from models.** Request/response shapes are not GORM entities, so the database schema can change without breaking the API contract.
+- **Consistent responses** through a shared `response` package.
+- **Process docs.** `engineering/` holds the architecture notes, a task board and a changelog used to plan work.
 
-## Prerequisites
+## Project structure
 
-- Go 1.21 or higher
-- PostgreSQL 12 or higher
-- [Swag](https://github.com/swaggo/swag) for Swagger docs generation
+```
+main.go                     Entry point: config, DB, migrations, seed, routes
+docs/                       Generated Swagger files (swag init)
+engineering/                Architecture docs, tasks, changelog
+internal/
+  middleware/               auth.go (JWT), rbac.go (roles)
+  modules/<feature>/        model, dto, repository, service, handler, routes
+  pkg/                      config, database, jwt, password, response, seed
+```
 
-## Installation
+## Getting started
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd first_server
-   ```
+**Prerequisites:** Go 1.23+, PostgreSQL, and optionally the [swag](https://github.com/swaggo/swag) CLI.
 
-2. **Install dependencies**
-   ```bash
-   go mod download
-   ```
-
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` with your configuration:
-   ```env
-   PORT=8080
-   GIN_MODE=debug
-   DB_HOST=localhost
-   DB_PORT=5432
-   DB_USER=postgres
-   DB_PASSWORD=yourpassword
-   DB_NAME=gin_users
-   JWT_SECRET=your-super-secret-key-change-in-production
-   JWT_EXPIRY_HOURS=24
-   JWT_REFRESH_EXPIRY_HOURS=168
-   ```
-
-4. **Create PostgreSQL database**
-   ```sql
-   CREATE DATABASE gin_users;
-   ```
-
-5. **Install Swag CLI (for Swagger docs)**
-   ```bash
-   go install github.com/swaggo/swag/cmd/swag@latest
-   ```
-
-6. **Generate Swagger documentation**
-   ```bash
-   swag init --parseInternal
-   ```
-   Use `--parseInternal` to include handlers in `internal/modules/`. After changing API docs, rebuild and restart the server, then hard-refresh the browser (Ctrl+Shift+R) to see updates.
-
-## Running the Application
-
-### Development
 ```bash
-go run main.go
+go mod download
+cp .env.example .env              # fill in your own values
+createdb gin_users                # or: CREATE DATABASE gin_users;
+go run main.go                    # http://localhost:8080
 ```
 
-### Production
+Swagger UI: `http://localhost:8080/swagger/index.html` · Health check: `GET /health`
+
+Environment variables (from `.env.example`):
+
+| Variable | Purpose |
+|---|---|
+| `PORT`, `GIN_MODE` | Server port and Gin mode (`debug` / `release`) |
+| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | PostgreSQL connection |
+| `JWT_SECRET` | Token signing key (set a strong value) |
+| `JWT_EXPIRY_HOURS`, `JWT_REFRESH_EXPIRY_HOURS` | Access / refresh token lifetimes |
+| `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`, `SUPER_ADMIN_FIRST_NAME`, `SUPER_ADMIN_LAST_NAME` | Seeded super admin account (set your own password) |
+
+Other commands:
+
 ```bash
-# Build
-go build -o server .
-
-# Run
-GIN_MODE=release ./server
+swag init --parseInternal         # regenerate Swagger docs after changing annotations
+go test ./...                     # run tests
+go build -o server . && GIN_MODE=release ./server
 ```
 
-## API Documentation
+## API overview
 
-Once the server is running, access the Swagger UI at:
-```
-http://localhost:8080/swagger/index.html
-```
+All routes are under `/api/v1`. Send `Authorization: Bearer <access_token>` for protected routes.
 
-**Note:** Swagger UI shows all modules (auth, Course, Assignment, Curriculum, Quiz, etc.). If you don't see updates:
-1. Run `swag init --parseInternal` and rebuild
-2. Restart the server
-3. Hard-refresh the browser (Ctrl+Shift+R) to clear cache
+| Area | Main endpoints | Who |
+|---|---|---|
+| Auth | `POST /auth/register`, `/auth/login`, `/auth/refresh` | Public |
+| Profile | `GET/PUT/DELETE /users/me`, `PUT /users/me/password` | Signed in |
+| Instructors / learners | `POST /instructors/register`, `POST /learners/register`, `GET/PUT /…/me`, `GET /learners/me/stats` | Public / owner |
+| Courses | `GET /courses`, `GET /courses/slug/:slug`, `POST/PUT/DELETE /courses`, `PATCH /courses/:id/status` | Public / instructor |
+| Enrollment | `POST /courses/:id/enroll`, `DELETE /courses/:id/unenroll`, `GET /enrollments/my-courses` | Learner |
+| Content | `/sections`, `/lessons`, `/curriculum/items` (+ `PUT /curriculum/items/reorder`) | Instructor (read is public) |
+| Quizzes | `POST /quizzes`, `PATCH /quizzes/:id/publish`, `/questions` (+ `/bulk`, `/reorder`) | Instructor |
+| Quiz attempts | `POST /quiz-attempts/start`, `POST /quiz-attempts/:id/submit` | Learner |
+| Assignments | `POST /assignments`, `POST /submissions`, `PATCH /submissions/:id/grade` | Instructor / learner |
+| Evaluation | `/evaluation/criteria`, `/evaluation/evaluations`, `/evaluation/peer-reviews` | Instructor / learner |
+| Progress | `GET /progress/my-progress`, `PATCH /progress/items/:id`, `POST /progress/courses/:id/recalculate` | Learner |
+| Admin | `/admin/users`, `/admin/admins`, `/admin/super-admins`, `/admin/instructors/:id/verify`, `/admin/courses` | Admin / super admin |
 
-## API Endpoints
+The full list with request and response schemas is in Swagger (`docs/swagger.yaml`).
 
-### Authentication
-| Method | Endpoint                | Description          |
-| ------ | ----------------------- | -------------------- |
-| POST   | `/api/v1/auth/register` | Register new user    |
-| POST   | `/api/v1/auth/login`    | User login           |
-| POST   | `/api/v1/auth/refresh`  | Refresh access token |
+## Author
 
-### User (Protected)
-| Method | Endpoint                    | Description              |
-| ------ | --------------------------- | ------------------------ |
-| GET    | `/api/v1/users/me`          | Get current user profile |
-| PUT    | `/api/v1/users/me`          | Update profile           |
-| PUT    | `/api/v1/users/me/password` | Change password          |
-| DELETE | `/api/v1/users/me`          | Deactivate account       |
-
-### Admin (Admin Only)
-| Method | Endpoint                           | Description                |
-| ------ | ---------------------------------- | -------------------------- |
-| GET    | `/api/v1/admin/users`              | List all users (paginated) |
-| GET    | `/api/v1/admin/users/:id`          | Get user by ID             |
-| PUT    | `/api/v1/admin/users/:id`          | Update user                |
-| PUT    | `/api/v1/admin/users/:id/role`     | Change user role           |
-| DELETE | `/api/v1/admin/users/:id`          | Delete user                |
-| POST   | `/api/v1/admin/users/:id/activate` | Reactivate user            |
-
-## Authentication
-
-The API uses JWT Bearer token authentication. Include the token in the Authorization header:
-```
-Authorization: Bearer <your-access-token>
-```
-
-### Token Flow
-1. Register or login to receive `access_token` and `refresh_token`
-2. Use `access_token` for API requests (expires in 24 hours)
-3. Use `refresh_token` to get new tokens when expired (expires in 7 days)
-
-## Example Requests
-
-### Register
-```bash
-curl -X POST http://localhost:8080/api/v1/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "user@example.com",
-    "password": "password123",
-    "first_name": "John",
-    "last_name": "Doe"
-  }'
-```
-
-### Login
-```bash
-curl -X POST http://localhost:8080/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "user@example.com",
-    "password": "password123"
-  }'
-```
-
-### Get Profile
-```bash
-curl -X GET http://localhost:8080/api/v1/users/me \
-  -H "Authorization: Bearer <access-token>"
-```
-
-## Development
-
-### Regenerate Swagger Docs
-After modifying handler annotations:
-```bash
-swag init --parseInternal
-```
-
-### Run Tests
-```bash
-go test ./...
-```
-
-### Code Formatting
-```bash
-go fmt ./...
-```
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
+Built by Md. Zonaet Hossain Munna — [LinkedIn](https://www.linkedin.com/in/md-zonaet-hossain-munna-22b909216/)
